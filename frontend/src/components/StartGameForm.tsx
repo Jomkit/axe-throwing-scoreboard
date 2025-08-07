@@ -6,6 +6,7 @@ import { useForm } from 'react-hook-form';
 import { Form, FormControl, FormDescription, FormField, FormItem, FormLabel } from './ui/form';
 import { Input } from './ui/input';
 import { Button } from './ui/button';
+import { useNavigate } from 'react-router';
 
 const formSchema = z.object({
   name: z.string().
@@ -18,6 +19,8 @@ const formSchema = z.object({
 });
 
 const StartGameForm = () => {
+  const navigate = useNavigate();
+  const playerOneName = localStorage.getItem("playerOneName");
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -27,6 +30,8 @@ const StartGameForm = () => {
   
   function onSubmit(values: z.infer<typeof formSchema>) {
     console.log(values);
+    localStorage.setItem("playerOneName", values.name);
+    navigate("/scoreboard");
   }
   
   return (
@@ -36,7 +41,7 @@ const StartGameForm = () => {
           <FormItem>
             <FormLabel>Name</FormLabel>
             <FormControl>
-              <Input placeholder="The Axe Man" {...field} />
+              <Input placeholder={playerOneName ? playerOneName : "The Axe Man"} {...field} />
             </FormControl>
             <FormDescription>
               This is your player name for a match.
