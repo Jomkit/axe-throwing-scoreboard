@@ -1,15 +1,18 @@
-import { NavLink } from 'react-router';
+import { NavLink } from 'react-router'
+
+const navLinkClasses =
+  'text-sm font-medium text-muted-foreground transition-colors hover:text-foreground data-[active=true]:text-foreground'
 
 const Navbar = () => {
   return (
-    <div className='flex flex-row justify-between w-full'>
-      <NavLink to='/' viewTransition>
+    <nav className="flex w-full items-center justify-between">
+      <NavLink to="/" viewTransition className={navLinkClasses}>
         Home
       </NavLink>
-      <NavLink to="/scoreboard" viewTransition>
+      <NavLink to="/scoreboard" viewTransition className={navLinkClasses}>
         Scoreboard
       </NavLink>
-    </div>
+    </nav>
   )
 }
 
