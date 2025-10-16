@@ -1,50 +1,46 @@
-import React from 'react'
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-// import { Label } from '@/components/ui/label';
-// import {
-//   Form,
-//   FormControl,
-//   FormField,
-//   FormItem,
-//   FormLabel,
-//   FormMessage,
-// } from "@/components/ui/form"
-// import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
-import Cell from './Cell';
+import Cell from './Cell'
+import { cn } from '@/lib/utils'
 
-const PlayerScore = ({playerName, playerScore, handleSubmit, submitBtnRef}:{
-    playerName:string, 
-    playerScore: number[], 
-    handleSubmit: React.FormEventHandler<HTMLFormElement>, 
-    submitBtnRef: React.RefObject<HTMLButtonElement>
-}) => {
-    
+type PlayerScoreProps = {
+  name: string
+  scores: (number | null)[]
+  total: number
+  isActive: boolean
+  isWinner: boolean
+  activeRoundIndex?: number
+}
+
+const PlayerScore = ({ name, scores, total, isActive, isWinner, activeRoundIndex }: PlayerScoreProps) => {
   return (
-    <div>
-        <h3>Player {playerName}'s Score</h3>
-      <div className="flex flex-col">
-        <div className="flex flex-row justify-center">
-          {playerScore.map((score: number, i: number) => {
-            return <Cell score={score} key={i} />;
-          })}
-          <div className='flex flex-col items-center'>
-            <p>Total Score</p>
-            <p>{playerScore.reduce( (a, b) => a + b )}</p>
-          </div>
+    <section
+      className={cn(
+        'rounded-xl border bg-card p-4 shadow-sm transition-shadow',
+        isActive && 'border-primary shadow-md ring-2 ring-primary/20',
+        isWinner && 'border-emerald-500/80 bg-emerald-50 text-emerald-900 dark:border-emerald-400/40 dark:bg-emerald-950/30',
+      )}
+    >
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p className="text-xs uppercase tracking-[0.3em] text-muted-foreground">Player</p>
+          <h3 className="text-xl font-semibold tracking-tight sm:text-2xl">{name}</h3>
         </div>
-
-        <div className='mt-6'>
-          <form className='grid w-full lg:grid-cols-6' onSubmit={handleSubmit}>
-            <label htmlFor='player1Input' className='col-span-2'>{ playerName }</label>
-            <Input className='bg-white text-black col-span-2' type='radio' id='player1Input' name='player1Input'></Input>
-            <Button className='col-span-2 hover:bg-slate-600' variant="outline" ref={submitBtnRef}>Submit</Button>
-          </form>
-
+        <div className="flex items-center gap-2">
+          <p className="text-sm uppercase tracking-[0.3em] text-muted-foreground">Total</p>
+          <span className="text-2xl font-bold sm:text-3xl">{total}</span>
         </div>
       </div>
 
-    </div>
+      <div className="mt-4 grid grid-cols-5 gap-2 sm:grid-cols-10">
+        {scores.map((score, index) => (
+          <Cell
+            key={`${name}-round-${index}`}
+            round={index + 1}
+            score={score}
+            isActive={isActive && activeRoundIndex === index}
+          />
+        ))}
+      </div>
+    </section>
   )
 }
 
